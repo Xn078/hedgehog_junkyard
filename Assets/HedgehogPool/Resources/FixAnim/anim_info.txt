@@ -1,0 +1,2 @@
+﻿Fixing animation: 40 frames, 1260x560, wolf (facing left) on the left, kneeling human on the right, ground y=478.
+Frames 0-3 smashed pieces on the ground, then each piece flies back (4 frames each: body, fleg_far, hleg_far, fleg_near, hleg_near, tail, head), tape+stitches go on as it lands, last 8 frames fixed wolf with tape. Suggested speed ~9 fps.

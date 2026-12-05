@@ -1,0 +1,140 @@
+{
+ "canvas": [
+  940,
+  560
+ ],
+ "ground": 478,
+ "layer_order": [
+  "hleg_far",
+  "fleg_far",
+  "tail",
+  "body",
+  "hleg_near",
+  "fleg_near",
+  "head"
+ ],
+ "how_to_use": "Pick a body. body=='robot' -> use folder 'robot', any other body -> folder 'real'. Then for every slot in layer_order pick a variant and draw <folder>/<slot>__<variant>.png on top, all at the same position (same 940x560 canvas). More 'real' variants = more animal.",
+ "variants": {
+  "robot": {
+   "hleg_far": [
+    "robot",
+    "grey",
+    "grey_bw",
+    "red",
+    "red_bw"
+   ],
+   "fleg_far": [
+    "robot",
+    "grey",
+    "grey_bw",
+    "red",
+    "red_bw"
+   ],
+   "tail": [
+    "robot",
+    "grey",
+    "grey_bw",
+    "red",
+    "red_bw"
+   ],
+   "body": [
+    "robot"
+   ],
+   "hleg_near": [
+    "robot",
+    "grey",
+    "grey_bw",
+    "red",
+    "red_bw"
+   ],
+   "fleg_near": [
+    "robot",
+    "grey",
+    "grey_bw",
+    "red",
+    "red_bw"
+   ],
+   "head": [
+    "robot",
+    "grey",
+    "grey_bw",
+    "red",
+    "red_bw"
+   ]
+  },
+  "real": {
+   "hleg_far": [
+    "robot",
+    "grey",
+    "grey_bw",
+    "red",
+    "red_bw"
+   ],
+   "fleg_far": [
+    "robot",
+    "grey",
+    "grey_bw",
+    "red",
+    "red_bw"
+   ],
+   "tail": [
+    "robot",
+    "grey",
+    "grey_bw",
+    "red",
+    "red_bw"
+   ],
+   "body": [
+    "mix0",
+    "mix1",
+    "mix2",
+    "mix3",
+    "mix4",
+    "mix5"
+   ],
+   "hleg_near": [
+    "robot",
+    "grey",
+    "grey_bw",
+    "red",
+    "red_bw"
+   ],
+   "fleg_near": [
+    "robot",
+    "grey",
+    "grey_bw",
+    "red",
+    "red_bw"
+   ],
+   "head": [
+    "robot",
+    "grey",
+    "grey_bw",
+    "red",
+    "red_bw"
+   ]
+  }
+ },
+ "pivots": {
+  "robot": {
+   "head": [
+    278.5,
+    256.0
+   ],
+   "tail": [
+    730,
+    190
+   ]
+  },
+  "real": {
+   "head": [
+    316.0,
+    246.0
+   ],
+   "tail": [
+    582.0,
+    225.0
+   ]
+  }
+ }
+}

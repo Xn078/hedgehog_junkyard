@@ -1,0 +1,94 @@
+﻿"""Turn the user's pencil photo into a clean, coloured, transparent sprite.
+Keeps their exact lines (only cleaned up), flips it to face right, colours inside the lines.
+Usage: python trace_hedgehog.py <in.png> <out.png> <preview.png>
+"""
+import sys
+import numpy as np
+from PIL import Image, ImageFilter, ImageDraw
+
+src, dst, preview = sys.argv[1], sys.argv[2], sys.argv[3]
+SCALE = 4
+LINE_BLUR = 2.0
+LINE_LO = 0.34
+LINE_HI = 0.52
+
+orig = Image.open(src).convert("L")
+W, H = orig.size
+
+def line_strength(im, blur):
+    g = np.asarray(im, dtype=np.float32)
+    bg = np.asarray(im.filter(ImageFilter.GaussianBlur(blur)), dtype=np.float32)
+    return np.clip((bg - g - 4.0) / 30.0, 0.0, 1.0)
+
+# --- Silhouette at photo resolution: close small gaps, flood the outside, open back up.
+v0 = line_strength(orig, 18)
+lines = Image.fromarray(((v0 > 0.35) * 255).astype(np.uint8))
+R = 5
+closed = lines.filter(ImageFilter.MaxFilter(2 * R + 1))
+fill = closed.copy()
+ImageDraw.floodfill(fill, (0, 0), 128)
+inside = Image.fromarray(((np.asarray(fill) != 128) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(2 * R + 1))
+keep = inside.copy()
+ImageDraw.floodfill(keep, (150, 128), 77)            # a point in the middle of the body
+body = (np.asarray(keep) == 77)
+print("body pixels", int(body.sum()))
+near = np.asarray(Image.fromarray((body * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(2 * R + 3))) > 0
+
+# --- Everything else at 4x for smooth lines.
+big = orig.resize((W * SCALE, H * SCALE), Image.LANCZOS)
+v = line_strength(big, 18 * SCALE)
+v = np.asarray(Image.fromarray((v * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(LINE_BLUR)), dtype=np.float32) / 255.0
+near_big = np.asarray(Image.fromarray((near * 255).astype(np.uint8)).resize((W * SCALE, H * SCALE), Image.NEAREST)) > 0
+def smoothstep(e0, e1, x):
+    k = np.clip((x - e0) / (e1 - e0), 0, 1); return k * k * (3 - 2 * k)
+a_line = smoothstep(LINE_LO, LINE_HI, v) * near_big
+
+# Cuter face: rounder, slightly bigger eye and nose with little shines (drawn over the original ones).
+yy, xx = np.mgrid[0:H * SCALE, 0:W * SCALE].astype(np.float32) / SCALE
+def ellipse(cx, cy, rx, ry):
+    d = np.sqrt(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2)
+    return np.clip((1.0 - d) * min(rx, ry) * SCALE + 0.5, 0, 1)
+eye = ellipse(95.5, 117.5, 5.2, 6.2)
+nose = ellipse(36.5, 122.5, 6.2, 5.0)
+a_line = np.maximum(a_line, np.maximum(eye, nose))
+shine = np.maximum.reduce([ellipse(93.6, 115.0, 1.9, 1.9), ellipse(97.4, 120.6, 0.9, 0.9), ellipse(34.4, 120.6, 1.6, 1.2)])
+body_big = Image.fromarray((body * 255).astype(np.uint8)).resize((W * SCALE, H * SCALE), Image.BICUBIC)
+a_fill = np.asarray(body_big.filter(ImageFilter.GaussianBlur(7)), dtype=np.float32) / 255.0
+a_fill = np.clip((a_fill - 0.4) / 0.2, 0, 1)   # smooth, rounded colour edge instead of blocky steps
+
+# --- Colour inside the lines (photo coordinates, before flipping):
+# spikes on the upper/back part brown, face and tummy light peach, soft blend between.
+ys, xs = np.mgrid[0:H * SCALE, 0:W * SCALE].astype(np.float32) / SCALE
+line_y = 86 + (xs - 100) * 0.52 + (xs - 100) ** 2 * 0.0016   # gentle curve from the top of the head to the back
+t = np.clip((ys - line_y) / 20.0 + 0.5, 0, 1)
+t = np.maximum(t, np.clip((108 - xs) / 10.0, 0, 1))   # snout and face all peach
+spike = np.array([0.60, 0.40, 0.24])
+tummy = np.array([0.99, 0.87, 0.69])
+col = spike[None, None, :] * (1 - t[..., None]) + tummy[None, None, :] * t[..., None]
+rng = np.random.default_rng(4)
+noise = Image.fromarray((rng.random((H, W)) * 255).astype(np.uint8)).resize((W * SCALE, H * SCALE), Image.BICUBIC)
+col = np.clip(col * (0.93 + 0.1 * np.asarray(noise, dtype=np.float32)[..., None] / 255.0), 0, 1)
+
+# --- Pencil over colour ("over" compositing, so no halos at the edges).
+pencil = np.array([0.20, 0.15, 0.13])
+out_a = a_line + a_fill * (1 - a_line)
+safe = np.maximum(out_a, 1e-4)[..., None]
+rgb = (pencil[None, None, :] * a_line[..., None] + col * (a_fill * (1 - a_line))[..., None]) / safe
+rgb = rgb * (1 - shine[..., None]) + np.array([1.0, 1.0, 1.0])[None, None, :] * shine[..., None]
+
+im = Image.fromarray((np.dstack([np.clip(rgb, 0, 1), out_a]) * 255).astype(np.uint8), "RGBA")
+bbox = im.getchannel("A").point(lambda p: 255 if p > 10 else 0).getbbox()
+im = im.crop(bbox).transpose(Image.FLIP_LEFT_RIGHT)
+print("bbox", bbox)
+
+side = int(max(im.size) * 1.04)
+canvas = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+canvas.paste(im, ((side - im.size[0]) // 2, (side - im.size[1]) // 2))
+canvas = canvas.resize((512, 512), Image.LANCZOS)
+canvas.save(dst)
+
+pv = Image.new("RGBA", canvas.size, (226, 190, 100, 255))
+pv.alpha_composite(canvas)
+pv.convert("RGB").save(preview)
+
+

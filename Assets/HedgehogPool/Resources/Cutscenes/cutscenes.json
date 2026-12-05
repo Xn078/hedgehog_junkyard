@@ -1,0 +1,75 @@
+{
+ "cutscene1": {
+  "frames": [
+   "cs1_1",
+   "cs1_2",
+   "cs1_3"
+  ],
+  "lines": [
+   "CLEANER-BOT. LISTEN UP.",
+   "THIS JUNKYARD IS FULL OF BROKEN ROBOT TRASH.",
+   "DESTROY ALL OF IT. THEN COME BACK HERE AND CHARGE UP."
+  ],
+  "when": "before level 1"
+ },
+ "cutscene2": {
+  "frames": [
+   "cs2_1",
+   "cs2_2",
+   "cs2_3",
+   "cs2_4"
+  ],
+  "lines": [
+   "HUH. THEY'RE GETTING SMARTER...",
+   "THEY'RE NOT REAL. IGNORE THE BLOOD.",
+   "THEY'RE STILL TRASH. KEEP CLEANING.",
+   "(the hedgehog just looks)"
+  ],
+  "when": "the first time a wolf with real (bleeding) parts appears (level 5)"
+ },
+ "cutscene3": {
+  "zoom_frames": [
+   "cs3_zoom_00",
+   "cs3_zoom_01",
+   "cs3_zoom_02",
+   "cs3_zoom_03",
+   "cs3_zoom_04",
+   "cs3_zoom_05",
+   "cs3_zoom_06",
+   "cs3_zoom_07",
+   "cs3_zoom_08",
+   "cs3_zoom_09",
+   "cs3_zoom_10",
+   "cs3_zoom_11",
+   "cs3_zoom_12",
+   "cs3_zoom_13",
+   "cs3_zoom_14",
+   "cs3_zoom_15",
+   "cs3_zoom_16",
+   "cs3_zoom_17",
+   "cs3_zoom_18",
+   "cs3_zoom_19",
+   "cs3_zoom_20",
+   "cs3_zoom_21",
+   "cs3_zoom_22",
+   "cs3_zoom_23",
+   "cs3_zoom_24",
+   "cs3_zoom_25",
+   "cs3_zoom_26",
+   "cs3_zoom_27",
+   "cs3_zoom_28",
+   "cs3_zoom_29"
+  ],
+  "end_frames": [
+   "cs3_end_1",
+   "cs3_end_2",
+   "cs3_end_3"
+  ],
+  "when": "after beating level 10",
+  "zoom_fps": 12
+ },
+ "pool_stick": {
+  "file": "pool_stick.png",
+  "note": "butt on the left, tip on the right; the tip is the hitting end"
+ }
+}
