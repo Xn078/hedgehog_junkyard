@@ -1,0 +1,63 @@
+{
+ "canvas": [
+  2048,
+  1152
+ ],
+ "obstacles": {
+  "rock_0": {
+   "x": 1271,
+   "y": 697,
+   "w": 78,
+   "h": 58,
+   "base_y": 755
+  },
+  "rock_1": {
+   "x": 730,
+   "y": 228,
+   "w": 60,
+   "h": 49,
+   "base_y": 277
+  },
+  "tree0": {
+   "x": 1711,
+   "y": 432,
+   "w": 153,
+   "h": 163,
+   "base_y": 595
+  },
+  "fence0": {
+   "x": 638,
+   "y": 359,
+   "w": 533,
+   "h": 49,
+   "base_y": 408
+  },
+  "fence1": {
+   "x": 880,
+   "y": 560,
+   "w": 529,
+   "h": 49,
+   "base_y": 609
+  },
+  "charger": {
+   "x": 217,
+   "y": 583,
+   "w": 55,
+   "h": 121,
+   "base_y": 704
+  }
+ },
+ "charger_anim": {
+  "x": 199,
+  "y": 545,
+  "w": 281,
+  "h": 197,
+  "frames": 24,
+  "socket": [
+   390,
+   672
+  ],
+  "snap_radius_px": 140,
+  "note": "frames 0-3 idle (blinking), 4-11 the cable+plug reach over and snap on, 12-19 charging (lights fill), 20-23 full. The hedgehog snaps so its back is at 'socket' when it comes within snap_radius (not on top)."
+ }
+}

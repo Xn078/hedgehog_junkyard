@@ -1,0 +1,84 @@
+{
+ "canvas": [
+  940,
+  560
+ ],
+ "ground": 478,
+ "layer_order": [
+  "arm_far",
+  "leg_far",
+  "torso",
+  "leg_near",
+  "arm_near",
+  "head"
+ ],
+ "variants": {
+  "arm_far": [
+   "robot",
+   "h1a",
+   "h4",
+   "h5"
+  ],
+  "leg_far": [
+   "robot",
+   "h4_h2a",
+   "h5_h5",
+   "h1a_h1a",
+   "h3a_h2b",
+   "h4_h5",
+   "h1a_h2a"
+  ],
+  "torso": [
+   "robot",
+   "h1a",
+   "h3a",
+   "h3b",
+   "h4",
+   "h5"
+  ],
+  "leg_near": [
+   "robot",
+   "h4_h2a",
+   "h5_h5",
+   "h1a_h1a",
+   "h3a_h2b",
+   "h4_h5",
+   "h1a_h2a"
+  ],
+  "arm_near": [
+   "robot",
+   "h1a",
+   "h4",
+   "h5"
+  ],
+  "head": [
+   "robot",
+   "h1a",
+   "h1b",
+   "h3b"
+  ]
+ },
+ "pivots": {
+  "head": [
+   462,
+   166
+  ],
+  "arm_near": [
+   460,
+   188
+  ],
+  "arm_far": [
+   478,
+   188
+  ],
+  "leg_near": [
+   462,
+   300
+  ],
+  "leg_far": [
+   482,
+   300
+  ]
+ },
+ "how_to_use": "Stack <slot>__<variant>.png in layer_order on the same canvas. 'robot' = scrap metal, others = real photo parts."
+}

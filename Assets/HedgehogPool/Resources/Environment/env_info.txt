@@ -1,0 +1,11 @@
+﻿Environment art (3/4 top-down junk world). All PNGs with transparency except the ground tiles.
+ground_tile.png        512x512 seamless, main ground (brass-yellow junk). Tile it.
+ground_tile_high.png   512x512 seamless, lighter: the top of raised cliff ground.
+cliff_edge.png         512 wide front wall of a raised junk ledge (zigzag coil layers). Top lip at the top; place it where high ground meets low ground. Bounce surface.
+cliff_pillar.png       a chunk of the cliff sticking out toward the camera (top + front + side). Joined to a cliff. Bounce surface.
+start_nest.png         the start / home nest the hedgehog starts at and rolls back to.
+grass/grassN_sway_0..7.png        tall can-strip grass, 8-frame sway loop (N = 0,1,2 three clumps). Base of the grass = bottom middle of the image.
+grass/grassN_cut_0..3.png         plays once when the hedgehog rolls over it: it gets cut shorter.
+grass/grassN_short_sway_0..7.png  after being cut: short grass, small sway loop. Stays short.
+grass/grass_bit_0..3.png          little cut-off tips to fly out when it gets cut.
+See ArtReference/level1_mockup.png for how level 1 could look.
