@@ -17,8 +17,4 @@ photo collage / paper cut-out style. the photos used are public domain:
 - the moon/space shot in the cutscene: NASA, Apollo 17
 - some of my own photos too
 
-**sound effects**
-stock sample packs (breaking/falling sfx pack, guitar sound fx pack, misc thuds and clinks)
-- TODO put the pack authors + links here
 
-thanks for playing :)
